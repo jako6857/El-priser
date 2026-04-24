@@ -16,7 +16,7 @@ export async function fetchPrices(region = "DK2") {
 
     let response = await fetch(url);
 
-    // If today's data isn't available, try yesterday's data
+    // Hvis data fra i dag ikker virker, så tag fra i går
     if (!response.ok) {
       today.setDate(today.getDate() - 1);
 
