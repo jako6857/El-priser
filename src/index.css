@@ -1,0 +1,638 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --bg-0: #1b1d21;
+  --bg-1: #23262b;
+  --surface-0: #212827;
+  --surface-1: #272f2d;
+  --text-main: #ebf1ed;
+  --text-muted: #9ea8a3;
+  --accent: #55ec20;
+  --accent-soft: rgba(85, 236, 32, 0.2);
+  --border: rgba(164, 189, 177, 0.16);
+  --shadow: 0 24px 46px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text-main);
+  font-family: "Outfit", "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #2b2d31, #21242a 45%, #17191d);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.app-shell,
+.desktop-shell {
+  min-height: 100vh;
+}
+
+.desktop-shell {
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: min(980px, 100%);
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.mobile-container {
+  padding-top: 4.4rem;
+}
+
+.phone-frame {
+  width: min(390px, 100%);
+  min-height: calc(100vh - 4.8rem);
+  background: linear-gradient(180deg, #262a31 0%, #22262d 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.03);
+  border-right: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.dashboard-layout {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.dashboard-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dashboard-topbar h1 {
+  font-size: 2rem;
+  letter-spacing: 0.01em;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.desktop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.panel {
+  background: linear-gradient(160deg, rgba(36, 44, 42, 0.95), rgba(28, 34, 33, 0.9));
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.panel-history {
+  display: grid;
+}
+
+.page-stack {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: stretch;
+}
+
+.history-stack {
+  gap: 0.35rem;
+  align-content: start;
+  width: 100%;
+}
+
+.page-heading h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.1;
+}
+.loading-copy {
+  color: var(--text-muted);
+  padding: 0.8rem 0;
+}
+
+.price-card {
+  border-left: 5px solid var(--accent);
+  border-radius: 0.9rem;
+  padding: 1rem 1rem 0.95rem;
+  background: linear-gradient(180deg, rgba(43, 52, 50, 0.92), rgba(35, 43, 41, 0.94));
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.price-card-title {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.price-card-value {
+  font-size: clamp(1.55rem, 5vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 0.25rem;
+}
+
+.price-card-unit {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.now-card {
+  border-radius: 1rem;
+  padding: 1.1rem;
+  text-align: center;
+  background:
+    linear-gradient(145deg, rgba(35, 44, 42, 0.95), rgba(29, 37, 35, 0.94)),
+    radial-gradient(circle at top right, rgba(85, 236, 32, 0.08), transparent 36%);
+  border: 1px solid var(--border);
+}
+
+.now-screen {
+  min-height: calc(100vh - 8.6rem);
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  padding-top: 0.9rem;
+  padding-bottom: 1rem;
+}
+
+.now-title {
+  margin-top: 1.1rem;
+  color: #e6e7e6;
+  font-size: 1.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.price-dial {
+  margin-top: 1.55rem;
+  width: 186px;
+  height: 186px;
+  border-radius: 50%;
+  border: 2px solid rgba(85, 236, 32, 0.4);
+  box-shadow:
+    inset 0 0 0 6px rgba(11, 13, 15, 0.35),
+    0 8px 18px rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 40% 20%, #2f3339, #1f232a 65%);
+}
+
+.price-dial-inner {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  border: 1px dashed rgba(85, 236, 32, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.08rem;
+}
+
+.dial-value {
+  font-size: 1.82rem;
+  line-height: 1;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+  text-align: center;
+}
+
+.dial-unit {
+  margin-top: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.dial-time {
+  margin-top: 0.9rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.now-footnote {
+  margin-top: auto;
+  width: 100%;
+  padding-top: 1.6rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #f0f0f0;
+}
+
+.now-footnote span {
+  color: #55ec20;
+}
+
+.overview-screen {
+  min-height: calc(100vh - 8.6rem);
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding-top: 0.25rem;
+  padding-bottom: 1rem;
+}
+
+.overview-toolbar {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.6rem;
+}
+
+.overview-settings {
+  color: #55ec20;
+  text-decoration: none;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.overview-settings-button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #55ec20;
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+.overview-title {
+  margin-top: 0.1rem;
+  color: #e8e9e9;
+  letter-spacing: 0.02em;
+  font-size: 2.7rem;
+  font-weight: 500;
+}
+
+.overview-dials {
+  margin-top: 1rem;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.mini-dial-wrap {
+  display: grid;
+  justify-items: center;
+}
+
+.mini-dial {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  border: 1px solid rgba(85, 236, 32, 0.5);
+  box-shadow:
+    inset 0 0 0 4px rgba(8, 10, 12, 0.5),
+    0 4px 10px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 38% 20%, #30343b, #1f2329 64%);
+}
+
+.mini-dial-inner {
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  border: 1px dashed rgba(85, 236, 32, 0.72);
+  display: grid;
+  place-items: center;
+}
+
+.mini-dial-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0;
+  transform: translateY(-1px);
+}
+
+.mini-dial-value {
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  margin: 0;
+  text-align: center;
+}
+
+.mini-dial-unit {
+  font-size: 0.56rem;
+  margin-top: -0.05rem;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mini-dial-label {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: #ededed;
+  letter-spacing: 0.03em;
+}
+
+.overview-list {
+  width: 100%;
+  margin-top: 0.95rem;
+  display: grid;
+  gap: 0.52rem;
+}
+
+.overview-row {
+  width: 100%;
+  border-radius: 0.78rem;
+  background: linear-gradient(90deg, rgba(22, 24, 27, 0.95), rgba(28, 30, 35, 0.95));
+  border: 1px solid rgba(175, 183, 194, 0.11);
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.35rem;
+}
+
+.overview-time {
+  font-size: 1.06rem;
+  color: #ececec;
+}
+
+.overview-price {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.overview-footnote {
+  margin-top: auto;
+  width: 100%;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: center;
+  color: #f0f0f0;
+  padding-top: 1rem;
+}
+
+.overview-footnote span {
+  color: #55ec20;
+}
+
+.now-value {
+  font-size: clamp(2.2rem, 7vw, 3.1rem);
+  line-height: 1;
+  font-weight: 800;
+}
+
+.now-unit {
+  margin-top: 0.45rem;
+  color: var(--text-muted);
+}
+
+.history-list {
+  display: grid;
+  gap: 0.56rem;
+}
+
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.68rem 0.86rem;
+  border-radius: 0.72rem;
+  background: rgba(39, 48, 46, 0.86);
+  border: 1px solid rgba(164, 189, 177, 0.12);
+}
+
+.history-time {
+  color: #cfd9d4;
+  font-size: 0.88rem;
+}
+
+.history-price {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.settings-card {
+  display: grid;
+  gap: 0.85rem;
+  background: linear-gradient(180deg, rgba(37, 46, 44, 0.96), rgba(30, 39, 37, 0.94));
+  border: 1px solid var(--border);
+  border-radius: 0.95rem;
+  padding: 1rem;
+}
+
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.settings-row-column {
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.settings-row h3 {
+  font-size: 1rem;
+  margin-bottom: 0.22rem;
+}
+
+.settings-row p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.pill-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pill-button,
+.button-ghost {
+  border-radius: 999px;
+  border: 1px solid rgba(164, 189, 177, 0.22);
+  background: rgba(31, 38, 37, 0.85);
+  color: #dce5e0;
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.pill-button.is-active {
+  background: var(--accent);
+  color: #0f140f;
+  border-color: rgba(85, 236, 32, 0.9);
+}
+
+.button-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pill-button:hover,
+.button-ghost:hover {
+  border-color: rgba(85, 236, 32, 0.45);
+}
+
+.switch {
+  position: relative;
+  width: 54px;
+  height: 30px;
+  display: inline-block;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: #3b4442;
+  transition: background-color 0.2s ease;
+}
+
+.switch-slider::before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #eaf3ee;
+  transition: transform 0.2s ease;
+}
+
+.switch input:checked + .switch-slider {
+  background: #3f7e29;
+}
+
+.switch input:checked + .switch-slider::before {
+  transform: translateX(24px);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 10, 0.7);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-content {
+  width: min(480px, 92%);
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: linear-gradient(155deg, #242c2b 0%, #1a2120 100%);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.icon-button {
+  margin-left: auto;
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(164, 189, 177, 0.26);
+  background: rgba(21, 26, 25, 0.9);
+  color: #d5e0da;
+  cursor: pointer;
+}
+
+@media (max-width: 1023px) {
+  .container {
+    width: 100%;
+  }
+
+  .panel {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .settings-card {
+    margin-top: 0.15rem;
+  }
+
+  .page-heading {
+    display: none;
+  }
+
+  .history-stack {
+    gap: 0.9rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .dashboard-layout,
+  .container {
+    padding: 1rem;
+  }
+
+  .settings-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .overview-title {
+    font-size: 2.2rem;
+  }
+
+  .mini-dial {
+    width: 118px;
+    height: 118px;
+  }
+
+  .mini-dial-inner {
+    width: 94px;
+    height: 94px;
+  }
+
+  .mini-dial-value {
+    font-size: 1.35rem;
+  }
+}
